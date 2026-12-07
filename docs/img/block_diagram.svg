@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 820" width="1240" height="820" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="NetSwitch block diagram">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker><marker id="q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1240" height="820" fill="#ffffff"/>
+<text x="620" y="34" font-size="18" font-weight="700" text-anchor="middle" fill="#0f172a">NetSwitch — internal block diagram</text>
+<rect x="46" y="86" width="300" height="400" rx="8" fill="#f0f9ff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="38" y="78" width="300" height="400" rx="8" fill="#f0f9ff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="30" y="70" width="300" height="400" rx="8" fill="#e0f2fe" stroke="#334155" stroke-width="1.6"/>
+<text x="180" y="94" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">ns_ingress  ×4</text>
+<rect x="50" y="112" width="260" height="62" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="180.0" y="132" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">Header parser</text>
+<text x="180.0" y="150" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">DA, SA on beat 0/1</text>
+<text x="180.0" y="166" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">802.1Q: PCP, VID (else PVID)</text>
+<rect x="50" y="186" width="260" height="62" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="180.0" y="206" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">CRC-32 + length</text>
+<text x="180.0" y="224" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">running CRC over bytes with tkeep</text>
+<text x="180.0" y="240" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">residue 0xDEBB20E3, 64..1522 B</text>
+<rect x="50" y="260" width="260" height="62" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="180.0" y="280" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">Data FIFO  512 × 72 b</text>
+<text x="180.0" y="298" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">{tkeep, tdata}</text>
+<text x="180.0" y="314" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">accept only if ≥191 beats free</text>
+<rect x="50" y="334" width="260" height="62" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="180.0" y="354" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">Descriptor FIFO  16 ×</text>
+<text x="180.0" y="372" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">DA SA VLAN PCP VID len</text>
+<text x="180.0" y="388" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">nbeats crc_ok len_err</text>
+<text x="180" y="422" font-size="11" font-weight="400" text-anchor="middle" fill="#475569">tready = in_frame or (space for</text>
+<text x="180" y="438" font-size="11" font-weight="400" text-anchor="middle" fill="#475569">max frame and one descriptor)</text>
+<path d="M70 52 L70 112" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="78" y="64" font-size="11" font-weight="700" text-anchor="start" fill="#475569">RX AXIS</text>
+<path d="M180 174 L180 186" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M180 248 L180 260" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M180 322 L180 334" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="400" y="70" width="400" height="400" rx="8" fill="#fef3c7" stroke="#334155" stroke-width="1.6"/>
+<text x="600" y="94" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">Forwarding engine</text>
+<rect x="420" y="112" width="170" height="62" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="505.0" y="132" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">Port arbiter</text>
+<text x="505.0" y="150" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">round robin over</text>
+<text x="505.0" y="166" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">desc_valid[3:0]</text>
+<rect x="610" y="112" width="170" height="62" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="695.0" y="132" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">FSM</text>
+<text x="695.0" y="150" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">IDLE → LOOK → COPY</text>
+<text x="695.0" y="166" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">1 frame at a time</text>
+<rect x="420" y="190" width="360" height="128" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="600.0" y="210" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">Decision logic (LOOK cycle)</text>
+<text x="600.0" y="228" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">1. port disabled → DROP_FILTER</text>
+<text x="600.0" y="244" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">2. length error → DROP_LEN</text>
+<text x="600.0" y="260" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">3. CRC error → DROP_CRC</text>
+<text x="600.0" y="276" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">4. VID ≥ 16 or not member → DROP_VLAN</text>
+<text x="600.0" y="292" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">5. dmask = unicast port | flood (VLAN &amp; en &amp; ~src)</text>
+<rect x="420" y="334" width="360" height="62" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="600.0" y="354" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">Egress space check</text>
+<text x="600.0" y="372" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">per destination: free[cls] ≥ nbeats</text>
+<text x="600.0" y="388" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">else drop copy, DROP_FULL[egress]</text>
+<text x="600" y="422" font-size="11" font-weight="400" text-anchor="middle" fill="#475569">COPY: 1 beat/cycle from the selected FIFO</text>
+<text x="600" y="438" font-size="11" font-weight="400" text-anchor="middle" fill="#475569">to every queue in cmask (class = PCP[2:1])</text>
+<path d="M590 143 L610 143" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M600 174 L600 190" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M600 318 L600 334" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M330 365 L400 365" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="365" y="357" font-size="11" font-weight="600" text-anchor="middle" fill="#475569">desc</text>
+<path d="M330 291 L400 291" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="365" y="283" font-size="11" font-weight="600" text-anchor="middle" fill="#475569">data</text>
+<path d="M400 143 L330 143" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="365" y="135" font-size="11" font-weight="600" text-anchor="middle" fill="#475569">pop</text>
+<rect x="400" y="500" width="400" height="150" rx="8" fill="#ede9fe" stroke="#334155" stroke-width="1.6"/>
+<text x="600" y="524" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">ns_mac_table</text>
+<rect x="420" y="540" width="175" height="92" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="507.5" y="560" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">64-entry CAM</text>
+<text x="507.5" y="578" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">valid, MAC[47:0]</text>
+<text x="507.5" y="594" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">port[1:0], age[1:0]</text>
+<text x="507.5" y="610" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">lookup: combinational</text>
+<rect x="605" y="540" width="175" height="92" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="692.5" y="560" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">Learn / age</text>
+<text x="692.5" y="578" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">learn SA of good frames</text>
+<text x="692.5" y="594" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">full: RR replace + IRQ</text>
+<text x="692.5" y="610" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">age tick every AGE_PERIOD</text>
+<path d="M560 470 L560 500" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="552" y="490" font-size="11" font-weight="600" text-anchor="end" fill="#475569">DA lookup / SA learn</text>
+<rect x="886" y="86" width="330" height="400" rx="8" fill="#f0fdf4" stroke="#94a3b8" stroke-width="1"/>
+<rect x="878" y="78" width="330" height="400" rx="8" fill="#f0fdf4" stroke="#94a3b8" stroke-width="1"/>
+<rect x="870" y="70" width="330" height="400" rx="8" fill="#dcfce7" stroke="#334155" stroke-width="1.6"/>
+<text x="1035" y="94" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">ns_egress  ×4</text>
+<rect x="890" y="116" width="150" height="32" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="965" y="137" font-size="11" font-weight="400" text-anchor="middle" fill="#0f172a">class 3 queue 256 × 73 b</text>
+<rect x="890" y="158" width="150" height="32" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="965" y="179" font-size="11" font-weight="400" text-anchor="middle" fill="#0f172a">class 2 queue 256 × 73 b</text>
+<rect x="890" y="200" width="150" height="32" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="965" y="221" font-size="11" font-weight="400" text-anchor="middle" fill="#0f172a">class 1 queue 256 × 73 b</text>
+<rect x="890" y="242" width="150" height="32" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="965" y="263" font-size="11" font-weight="400" text-anchor="middle" fill="#0f172a">class 0 queue 256 × 73 b</text>
+<text x="965" y="292" font-size="11" font-weight="400" text-anchor="middle" fill="#475569">pkt counter per class</text>
+<rect x="1060" y="140" width="125" height="110" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="1122.5" y="160" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">ns_sched</text>
+<text x="1122.5" y="178" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">strict: class 3</text>
+<text x="1122.5" y="194" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">first</text>
+<text x="1122.5" y="210" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">WRR: weights</text>
+<text x="1122.5" y="226" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">4 bits / class</text>
+<rect x="890" y="320" width="295" height="62" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="1037.5" y="340" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">TX output mux</text>
+<text x="1037.5" y="358" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">streams one whole frame</text>
+<text x="1037.5" y="374" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">honours tready, never interleaves</text>
+<path d="M1040 195 L1060 195" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M1122 250 L1122 320" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M1160 382 L1160 500" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="1168" y="498" font-size="11" font-weight="700" text-anchor="start" fill="#475569">TX AXIS</text>
+<text x="1035" y="422" font-size="11" font-weight="400" text-anchor="middle" fill="#475569">free_v[39:0] back to the engine</text>
+<path d="M800 250 L870 250" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="835" y="242" font-size="11" font-weight="600" text-anchor="middle" fill="#475569">beat</text>
+<path d="M870 365 L800 365" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="835" y="357" font-size="11" font-weight="600" text-anchor="middle" fill="#475569">free</text>
+<rect x="30" y="690" width="1170" height="100" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+<text x="615" y="714" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">ns_csr  (APB3)</text>
+<text x="615" y="738" font-size="12" font-weight="400" text-anchor="middle" fill="#475569">CTRL: port_en, sched_mode · AGE_PERIOD · WRR_WEIGHTS · PVID[4] · VLAN_MEMBER[16]</text>
+<text x="615" y="758" font-size="12" font-weight="400" text-anchor="middle" fill="#475569">28 statistics counters · INT_STATUS (W1C) · INT_EN · MAC_COUNT · CNT_CLR</text>
+<text x="615" y="778" font-size="12" font-weight="400" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">irq = |(INT_STATUS &amp; INT_EN)</text>
+<path d="M180 690 L180 486" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#q)" stroke-dasharray="5 4"/>
+<path d="M600 690 L600 650" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#q)" stroke-dasharray="5 4"/>
+<path d="M1035 690 L1035 486" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#q)" stroke-dasharray="5 4"/>
+<text x="190" y="600" font-size="11" font-weight="400" text-anchor="start" fill="#475569">config (dashed)</text>
+<text x="1045" y="600" font-size="11" font-weight="400" text-anchor="start" fill="#475569">events / counters</text>
+</svg>

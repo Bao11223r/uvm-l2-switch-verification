@@ -4,6 +4,12 @@ This plan lists every case the environment must verify, grouped by feature area.
 case is traced to the spec ([spec.md](spec.md)), the stimulus that creates it, the
 checker that judges it, and the coverage item that proves it happened.
 
+## Contents
+
+- [Design under verification](#design-under-verification)
+- Feature areas: [REG](#1-registers-and-apb-reg) · [IN](#2-ingress-axi4-stream-in) · [PAR](#3-frame-parsing-and-checks-par) · [FWD](#4-forwarding-fwd) · [MAC](#5-mac-table-mac) · [VLAN](#6-vlan-vlan) · [EG](#7-egress-and-qos-eg) · [CNT](#8-statistics-counters-cnt) · [RST](#9-reset-rst) · [PERF](#10-performance-perf)
+- [Summary](#summary) · [Planned work](#planned-work) · [Sign-off criteria](#sign-off-criteria)
+
 ## Legend
 
 | Status | Meaning |
@@ -24,6 +30,34 @@ Checker abbreviations:
 | REG | register read compare |
 | SVA | named assertion |
 | FV | formal proof |
+
+---
+
+## Design under verification
+
+The full pin list and timing are in [spec.md](spec.md#pin-description).
+
+![netswitch_top pinout](img/pinout.svg)
+
+![NetSwitch block diagram](img/block_diagram.svg)
+
+![Forwarding FSM and decision flow](img/fwd_flow.svg)
+
+### Interface → verification component
+
+| DUT pins | Protocol | Driven / observed by | Protocol checker |
+| --- | --- | --- | --- |
+| `clk`, `rst_n` | — | `tb_top` (100 MHz, reset 100 ns) | — |
+| `rx_t*` port 0..3 | AXI4-Stream slave | `axis_agent` RX ×4: driver + monitor → reference model | `axis_if` SVA ×4 |
+| `tx_t*` port 0..3 | AXI4-Stream master | `axis_agent` TX ×4: monitor → scoreboard, random `tready` | `axis_if` SVA ×4 |
+| `p*` | APB3 slave | `apb_agent` via RAL (adapter + predictor) | `apb_if` SVA |
+| `irq` | level | not yet checked (REG-09) | — |
+| internal: egress queues, scheduler | — | white-box `bind` | `ns_egress_sva` |
+| internal: forwarding FSM, `cmask` | — | white-box `bind` | `ns_top_sva` |
+
+### Testbench
+
+![UVM testbench architecture](img/tb_arch.svg)
 
 ---
 

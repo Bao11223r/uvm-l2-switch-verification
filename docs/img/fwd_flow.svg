@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Forwarding FSM and decision flow">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker><marker id="q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1100" height="640" fill="#ffffff"/>
+<text x="550" y="34" font-size="18" font-weight="700" text-anchor="middle" fill="#0f172a">Forwarding engine — FSM and per-frame decision</text>
+<rect x="20" y="60" width="360" height="560" rx="8" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1"/>
+<text x="200" y="84" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">FSM</text>
+<circle cx="200" cy="170" r="46" fill="#fff" stroke="#334155" stroke-width="1.8"/>
+<text x="200" y="175" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">IDLE</text>
+<circle cx="200" cy="340" r="46" fill="#fff" stroke="#334155" stroke-width="1.8"/>
+<text x="200" y="345" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">LOOK</text>
+<circle cx="200" cy="510" r="46" fill="#fff" stroke="#334155" stroke-width="1.8"/>
+<text x="200" y="515" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">COPY</text>
+<path d="M200 216 L200 294" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="212" y="250" font-size="11.5" font-weight="400" text-anchor="start" fill="#475569">a port has a descriptor</text>
+<text x="212" y="266" font-size="11.5" font-weight="400" text-anchor="start" fill="#475569" font-family="Menlo, Consolas, monospace">sel ← RR pick</text>
+<path d="M200 386 L200 464" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="212" y="420" font-size="11.5" font-weight="400" text-anchor="start" fill="#475569">decision → cmask, cnt, cls</text>
+<text x="212" y="436" font-size="11.5" font-weight="400" text-anchor="start" fill="#475569">pop descriptor, learn SA</text>
+<path d="M154 510 L80 510 L80 170 L154 170" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="88" y="340" font-size="11.5" font-weight="600" text-anchor="start" fill="#475569">cnt == 1</text>
+<path d="M241 490 L300 490 L300 530 L241 530" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="306" y="514" font-size="11.5" font-weight="400" text-anchor="start" fill="#475569">cnt &gt; 1</text>
+<text x="200" y="590" font-size="11" font-weight="400" text-anchor="middle" fill="#475569">COPY: pop 1 beat, write to all queues in cmask</text>
+<text x="200" y="606" font-size="11" font-weight="400" text-anchor="middle" fill="#475569">(a dropped frame still drains its beats)</text>
+<text x="740" y="84" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">Decision in the LOOK cycle (first match wins)</text>
+<polygon points="680.0,104 800,127.0 680.0,150 560,127.0" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="680.0" y="131.0" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">ingress port enabled?</text>
+<path d="M800 127.0 L860 127.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="860" y="112" width="160" height="30" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="940" y="132" font-size="12" font-weight="700" text-anchor="middle" fill="#7f1d1d" font-family="Menlo, Consolas, monospace">DROP_FILTER</text>
+<text x="808" y="121.0" font-size="11" font-weight="600" text-anchor="start" fill="#475569">no</text>
+<path d="M680.0 150 L680.0 174" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="688.0" y="166" font-size="11" font-weight="600" text-anchor="start" fill="#475569">yes</text>
+<polygon points="680.0,174 800,197.0 680.0,220 560,197.0" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="680.0" y="201.0" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">64 ≤ length ≤ 1522?</text>
+<path d="M800 197.0 L860 197.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="860" y="182" width="160" height="30" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="940" y="202" font-size="12" font-weight="700" text-anchor="middle" fill="#7f1d1d" font-family="Menlo, Consolas, monospace">DROP_LEN</text>
+<text x="808" y="191.0" font-size="11" font-weight="600" text-anchor="start" fill="#475569">no</text>
+<path d="M680.0 220 L680.0 244" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="688.0" y="236" font-size="11" font-weight="600" text-anchor="start" fill="#475569">yes</text>
+<polygon points="680.0,244 800,267.0 680.0,290 560,267.0" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="680.0" y="271.0" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">FCS correct?</text>
+<path d="M800 267.0 L860 267.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="860" y="252" width="160" height="30" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="940" y="272" font-size="12" font-weight="700" text-anchor="middle" fill="#7f1d1d" font-family="Menlo, Consolas, monospace">DROP_CRC</text>
+<text x="808" y="261.0" font-size="11" font-weight="600" text-anchor="start" fill="#475569">no</text>
+<path d="M680.0 290 L680.0 314" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="688.0" y="306" font-size="11" font-weight="600" text-anchor="start" fill="#475569">yes</text>
+<polygon points="680.0,314 800,337.0 680.0,360 560,337.0" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="680.0" y="341.0" font-size="12" font-weight="600" text-anchor="middle" fill="#0f172a">VID &lt; 16 and port is member?</text>
+<path d="M800 337.0 L860 337.0" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="860" y="322" width="160" height="30" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="940" y="342" font-size="12" font-weight="700" text-anchor="middle" fill="#7f1d1d" font-family="Menlo, Consolas, monospace">DROP_VLAN</text>
+<text x="808" y="331.0" font-size="11" font-weight="600" text-anchor="start" fill="#475569">no</text>
+<path d="M680.0 360 L680.0 384" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="688.0" y="376" font-size="11" font-weight="600" text-anchor="start" fill="#475569">yes</text>
+<rect x="540" y="384" width="280" height="56" rx="8" fill="#ede9fe" stroke="#334155" stroke-width="1.4"/>
+<text x="680.0" y="404" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">Learn SA → ingress port</text>
+<text x="680.0" y="422" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">(only here: good frames)</text>
+<path d="M680.0 440 L680.0 464" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="440" y="464" width="480" height="74" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="680.0" y="484" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">Destination mask</text>
+<text x="680.0" y="502" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">base = PORT_EN &amp; VLAN_MEMBER[VID] &amp; ~(1&lt;&lt;src)</text>
+<text x="680.0" y="518" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">DA multicast or unknown → base;  known → (learned port) &amp; base</text>
+<path d="M680.0 538 L680.0 562" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="440" y="562" width="480" height="58" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="680.0" y="582" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">Per destination: queue free ≥ frame beats?</text>
+<text x="680.0" y="600" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">yes → copy   ·   no → drop this copy, DROP_FULL[egress]++</text>
+<path d="M920 501 L950 501" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="950" y="486" width="140" height="30" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="1020" y="506" font-size="12" font-weight="700" text-anchor="middle" fill="#7f1d1d" font-family="Menlo, Consolas, monospace">DROP_FILTER</text>
+<text x="936" y="520" font-size="11" font-weight="600" text-anchor="middle" fill="#475569">empty</text>
+</svg>

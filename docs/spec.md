@@ -4,15 +4,55 @@ A 4-port, store-and-forward Layer-2 Ethernet switch with a 64-bit AXI4-Stream
 interface per port and an APB3 register interface. Clock: one domain (100 MHz in
 the testbench). Reset: active-low, asynchronous assert.
 
-## Block diagram
+## Pin description
+
+![netswitch_top pinout](img/pinout.svg)
+
+| Pin | Dir | Width | Interface | Description |
+| --- | --- | --- | --- | --- |
+| `clk` | in | 1 | clock | Single clock domain for the whole design |
+| `rst_n` | in | 1 | reset | Active-low reset, asynchronous assert, synchronous use |
+| `rx_tdata` | in | 256 | RX AXIS ×4 | Ingress data, port *p* on `[64p+63:64p]`, byte *k* on `[8k+7:8k]` |
+| `rx_tkeep` | in | 32 | RX AXIS ×4 | Byte enables, port *p* on `[8p+7:8p]`; all ones except on the last beat |
+| `rx_tlast` | in | 4 | RX AXIS ×4 | Last beat of a frame |
+| `rx_tvalid` | in | 4 | RX AXIS ×4 | Source has valid data |
+| `rx_tready` | out | 4 | RX AXIS ×4 | Switch can accept a beat; low = back-pressure (ingress FIFO space) |
+| `tx_tdata` | out | 256 | TX AXIS ×4 | Egress data, same packing as RX |
+| `tx_tkeep` | out | 32 | TX AXIS ×4 | Egress byte enables |
+| `tx_tlast` | out | 4 | TX AXIS ×4 | Last beat of a frame |
+| `tx_tvalid` | out | 4 | TX AXIS ×4 | Switch has valid data; held until accepted |
+| `tx_tready` | in | 4 | TX AXIS ×4 | Sink can accept a beat |
+| `psel` | in | 1 | APB3 | Slave select |
+| `penable` | in | 1 | APB3 | ACCESS phase |
+| `pwrite` | in | 1 | APB3 | 1 = write, 0 = read |
+| `paddr` | in | 12 | APB3 | Byte address, word aligned |
+| `pwdata` | in | 32 | APB3 | Write data |
+| `prdata` | out | 32 | APB3 | Read data (combinational on `paddr`) |
+| `pready` | out | 1 | APB3 | Tied to 1, no wait states |
+| `pslverr` | out | 1 | APB3 | Unmapped or unaligned address |
+| `irq` | out | 1 | interrupt | `\|(INT_STATUS & INT_EN)`, level-sensitive |
+
+### Handshake timing
 
 ```
- RX0..3 AXIS ──► ns_ingress ×4 ──► forwarding engine ──► ns_egress ×4 ──► TX0..3 AXIS
-                 (FIFO, parser,      (round-robin over      (4 class queues,
-                  CRC, length)        ports, MAC table,      ns_sched: strict/WRR)
-                                      VLAN, drop logic)
- APB3 ─────────► ns_csr (config, counters, interrupt)
+clk        _/‾\_/‾\_/‾\_/‾\_/‾\_/‾\_/‾\_
+rx_tvalid  ___/‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\____
+rx_tready  ‾‾‾‾‾‾‾‾\_______/‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+rx_tdata   ---< B0 >< B1 ........ >< B2 >---    B1 held while tready = 0
+rx_tlast   _________________________/‾‾‾\___
+                 ^ beat accepted on every edge where tvalid & tready
+
+psel       ___/‾‾‾‾‾‾‾‾‾‾‾\___
+penable    _______/‾‾‾‾‾‾‾\___
+paddr      ---<   ADDR    >---
+               SETUP  ACCESS     transfer completes at the end of ACCESS (pready = 1)
 ```
+
+## Internal logic
+
+![NetSwitch block diagram](img/block_diagram.svg)
+
+![Forwarding FSM and decision flow](img/fwd_flow.svg)
 
 ## Frame format and interfaces
 

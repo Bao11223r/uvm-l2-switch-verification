@@ -25,17 +25,9 @@ and four QoS classes, scheduled with strict priority or WRR.
 
 ## DUT overview
 
-```
-           +-------------+     +---------------------+     +---------------------+
- RX0..3 -->| ns_ingress  |---->| forwarding engine   |---->| ns_egress x4        |--> TX0..3
- AXIS x4   | FIFO, parse |     | round-robin, VLAN,  |     | 4 class queues,     |    AXIS x4
-           | CRC, length |     | drop logic          |     | strict / WRR sched. |
-           +-------------+     +----------+----------+     +---------------------+
-                                          |
-                                   ns_mac_table (64 entries, learning, aging)
+![netswitch_top pinout](docs/img/pinout.svg)
 
- APB3 ----> ns_csr (configuration, statistics counters, interrupt status)
-```
+![NetSwitch block diagram](docs/img/block_diagram.svg)
 
 | Feature | Behaviour |
 | --- | --- |
@@ -47,21 +39,11 @@ and four QoS classes, scheduled with strict priority or WRR.
 | QoS | Class = PCP[2:1]. Per-class queues, strict priority or WRR with programmable weights. |
 | Statistics | RX, TX and five drop-reason counters per port; W1C interrupt status. |
 
-The full specification and register map are in [docs/spec.md](docs/spec.md).
+Pin list, handshake timing, forwarding decision flow and register map: [docs/spec.md](docs/spec.md).
 
 ## Testbench architecture
 
-```
-                  +--------------------------- ns_env ---------------------------+
-                  |                                                              |
-  virtual seq --> | axis_agent x4 (RX, active) ---+--> ns_ref_model --+          |
-                  |                               |   (RAL mirror)    |          |
-                  | apb_agent --> RAL model       |                   v          |
-                  |     (adapter, predictor)      |            ns_scoreboard <---+-- axis_agent x4
-                  |                               +--> ns_coverage               |   (TX, passive + tready)
-                  +--------------------------------------------------------------+
-  SVA: AXIS/APB protocol checkers in interfaces, white-box properties via bind
-```
+![UVM testbench architecture](docs/img/tb_arch.svg)
 
 | Component | Description |
 | --- | --- |
@@ -145,7 +127,7 @@ formal/       SymbiYosys harness for the scheduler
 dpi/          optional C reference for CRC-32 (+define+NS_USE_DPI)
 scripts/      regression runner (seeds, bug campaign, HTML report), CRC golden check
 sim/          file list, run_xsim.bat, Makefile
-docs/         specification, verification plan, bug log
+docs/         specification, verification plan, bug log; img/ holds the figures and gen_diagrams.py
 ```
 
 ## Getting started
