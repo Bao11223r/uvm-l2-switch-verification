@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 600" width="1240" height="600" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="forwarding decision RTL logic">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker><marker id="q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1240" height="600" fill="#ffffff"/>
+<text x="620" y="32" font-size="18" font-weight="700" text-anchor="middle" fill="#0f172a">Forwarding engine — decision logic (LOOK cycle, combinational)</text>
+<text x="34" y="70" font-size="13" font-weight="700" text-anchor="start" fill="#475569">(a) frame accepted</text>
+<text x="140" y="104" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">port_en[sel]</text>
+<path d="M142 100 L230 100" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="140" y="132" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">len_err</text>
+<path d="M142 128 L222 128" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<circle cx="226" cy="128" r="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="140" y="160" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">crc_ok</text>
+<path d="M142 156 L230 156" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="140" y="188" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">vmask[sel]</text>
+<path d="M142 184 L230 184" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M230 86 H262 A56 56 0 0 1 262 198 H230 Z" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<path d="M318 142 L380 142" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="388" y="146" font-size="11.5" font-weight="600" text-anchor="start" fill="#0f172a" font-family="Menlo, Consolas, monospace">good</text>
+<text x="560" y="104" font-size="11.5" font-weight="400" text-anchor="start" fill="#475569" font-family="Menlo, Consolas, monospace">vmask = (vid &lt; 16) ? VLAN_MEMBER[vid] : 0</text>
+<text x="560" y="128" font-size="11.5" font-weight="400" text-anchor="start" fill="#475569">drop counters: first failing term in the order</text>
+<text x="560" y="146" font-size="11.5" font-weight="400" text-anchor="start" fill="#475569" font-family="Menlo, Consolas, monospace">port_en → len_err → crc_ok → vmask</text>
+<text x="560" y="174" font-size="11.5" font-weight="400" text-anchor="start" fill="#475569" font-family="Menlo, Consolas, monospace">learn_en = (state == LOOK) &amp; good</text>
+<text x="34" y="240" font-size="13" font-weight="700" text-anchor="start" fill="#475569">(b) destination mask (4 bits)</text>
+<text x="140" y="284" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">port_en[3:0]</text>
+<path d="M142 280 L230 280" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="140" y="310" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">vmask[3:0]</text>
+<path d="M142 306 L230 306" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="140" y="336" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">~(1&lt;&lt;sel)</text>
+<path d="M142 332 L230 332" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M230 266 H256 A40 40 0 0 1 256 346 H230 Z" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<path d="M296 306 L520 306" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="330" y="298" font-size="11" font-weight="600" text-anchor="start" fill="#475569">base</text>
+<text x="140" y="404" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">hport[1:0]</text>
+<rect x="150" y="383.0" width="113" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="206.5" y="404" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">decode 1&lt;&lt;hport</text>
+<path d="M263 400 L330 400 L330 388 L360 388" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M330 306 L330 372 L360 372" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M360 362 H378 A18.0 18.0 0 0 1 378 398 H360 Z" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<path d="M396 380 L440 380 L440 340 L520 340" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<polygon points="520,290 548,302 548,342 520,354" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="525" y="308" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">1</text>
+<text x="525" y="344" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">0</text>
+<text x="470" y="372" font-size="1" font-weight="400" text-anchor="start" fill="#0f172a"></text>
+<polygon points="600,340 628,352 628,384 600,396" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="605" y="358" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">1</text>
+<text x="605" y="386" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">0</text>
+<path d="M548 322 L570 322 L570 354 L600 354" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="592" y="386" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">4'b0</text>
+<path d="M594 382 L600 382" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M628 368 L700 368" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="664" y="360" font-size="11" font-weight="600" text-anchor="middle" fill="#475569">dmask</text>
+<path d="M440 440 Q452 458.0 440 476 Q470 476 484 458.0 Q470 440 440 440 Z" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="420" y="452" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">is_mc</text>
+<path d="M422 448 L442 448" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="420" y="474" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">!hit</text>
+<path d="M422 470 L442 470" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M484 458 L534 458 L534 348" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="540" y="476" font-size="11" font-weight="600" text-anchor="start" fill="#475569">flood</text>
+<rect x="560" y="503.0" width="162" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="641.0" y="524" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">flood | (hport != sel)</text>
+<path d="M614 503 L614 392" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="470" y="296" font-size="10.5" font-weight="400" text-anchor="end" fill="#475569">1: flood</text>
+<text x="470" y="334" font-size="10.5" font-weight="400" text-anchor="end" fill="#475569">0: unicast</text>
+<text x="740" y="240" font-size="13" font-weight="700" text-anchor="start" fill="#475569">(c) per-port space check  (× 4 egress ports)</text>
+<text x="796" y="304" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">free[e][cls]</text>
+<path d="M798 300 L810 300" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="810" y="292.0" width="34" height="40" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="827.0" y="316" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">≥</text>
+<text x="796" y="328" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">nbeats</text>
+<path d="M798 324 L810 324" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M844 312 L930 312 L930 322 L960 322" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M700 368 L930 368 L930 346 L960 346" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="938" y="386" font-size="11" font-weight="600" text-anchor="start" fill="#475569">dmask[e]</text>
+<path d="M960 316 H978 A20.0 20.0 0 0 1 978 356 H960 Z" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<path d="M998 336 L1040 336 L1040 344 L1060 344" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="1052" y="376" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">good</text>
+<path d="M1054 372 L1060 372" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M1060 338 H1078 A22.0 22.0 0 0 1 1078 382 H1060 Z" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<path d="M1100 360 L1150 360" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="1156" y="364" font-size="11.5" font-weight="600" text-anchor="start" fill="#0f172a" font-family="Menlo, Consolas, monospace">fmask[e]</text>
+<text x="980" y="440" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">full[e] = dmask[e] &amp; good &amp; ~(free ≥ nbeats)</text>
+<text x="980" y="462" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">→ DROP_FULL[e]++,   cmask ← fmask at LOOK</text>
+<text x="980" y="500" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">cls = pcp[2:1]</text>
+</svg>

@@ -54,6 +54,20 @@ paddr      ---<   ADDR    >---
 
 ![Forwarding FSM and decision flow](img/fwd_flow.svg)
 
+### RTL logic
+
+Ingress: back-pressure, FIFO write enable, CRC datapath, length check and descriptor push.
+
+![ns_ingress RTL logic](img/logic_ingress.svg)
+
+Forwarding engine: frame acceptance, destination mask and per-port space check.
+
+![Forwarding decision RTL logic](img/logic_fwd.svg)
+
+Egress: class queues, scheduler, frame-start (`take`) logic and output mux.
+
+![ns_egress RTL logic](img/logic_egress.svg)
+
 ## Frame format and interfaces
 
 * Bytes are carried little-endian on the bus: byte *k* of a beat is `tdata[8k+7:8k]`.

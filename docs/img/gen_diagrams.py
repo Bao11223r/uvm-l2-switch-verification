@@ -50,6 +50,47 @@ class Svg:
         for i, l in enumerate(lines):
             self.text(x + w / 2, y + 38 + 16 * i, l, lsize, 400, "middle", QUIET, mono)
 
+
+    # ---- RTL symbols -----------------------------------------------------
+    def flop(self, x, y, name, w=74, h=58, en=None):
+        """D flip-flop: D on the left at y+20, Q on the right at y+20, clock at the bottom."""
+        self.rect(x, y, w, h, "#fff", rx=3)
+        self.text(x + 6, y + 24, "D", 11, 600)
+        self.text(x + w - 6, y + 24, "Q", 11, 600, "end")
+        self.p.append(f'<path d="M{x} {y+h-16} L{x+9} {y+h-10} L{x} {y+h-4}" fill="none" stroke="{EDGE}" stroke-width="1.2"/>')
+        if en:
+            self.text(x + 6, y + 44, "EN", 10, 600)
+        self.text(x + w / 2, y - 6, name, 11.5, 700, "middle")
+
+    def mux(self, x, y, h=56, top="1", bot="0"):
+        """2:1 mux, inputs at y+14 and y+h-14 on the left, output at y+h/2 on the right, select at the bottom."""
+        self.p.append(f'<polygon points="{x},{y} {x+28},{y+12} {x+28},{y+h-12} {x},{y+h}" fill="#fff" stroke="{EDGE}" stroke-width="1.4"/>')
+        self.text(x + 5, y + 18, top, 10, 600)
+        self.text(x + 5, y + h - 10, bot, 10, 600)
+
+    def and_g(self, x, y, h=36):
+        r = h / 2
+        self.p.append(f'<path d="M{x} {y} H{x+18} A{r} {r} 0 0 1 {x+18} {y+h} H{x} Z" fill="#fff" stroke="{EDGE}" stroke-width="1.4"/>')
+
+    def or_g(self, x, y, h=36):
+        self.p.append(f'<path d="M{x} {y} Q{x+12} {y+h/2} {x} {y+h} Q{x+30} {y+h} {x+44} {y+h/2} Q{x+30} {y} {x} {y} Z" fill="#fff" stroke="{EDGE}" stroke-width="1.4"/>')
+
+    def bubble(self, x, y):
+        self.p.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#fff" stroke="{EDGE}" stroke-width="1.4"/>')
+
+    def op(self, x, y, sym, w=None, h=34):
+        """operator box (comparator, adder ...) centred on its left edge mid-height y"""
+        w = w or max(34, 8 + 7 * len(sym))
+        self.rect(x, y - h / 2, w, h, "#fff", rx=4)
+        self.text(x + w / 2, y + 4, sym, 11.5, 700, "middle", mono=True)
+        return x + w
+
+    def wire(self, pts, arrow=True, color=EDGE):
+        self.line(pts, arrow_end=arrow, color=color, sw=1.3)
+
+    def sig(self, x, y, name, anchor="end", color=INK):
+        self.text(x, y + 4, name, 11.5, 600, anchor, color, mono=True)
+
     def save(self, name):
         (OUT / name).write_text("\n".join(self.p + ["</svg>"]) + "\n", encoding="utf-8")
 
@@ -302,7 +343,224 @@ def tb_arch():
            11.5, 400, "middle", QUIET)
     s.save("tb_arch.svg")
 
+# ---------------------------------------------------------------------------
+def logic_ingress():
+    s = Svg(1240, 760, "ns_ingress RTL logic")
+    s.text(620, 32, "ns_ingress — RTL logic (one port)", 18, 700, "middle")
+
+    # ---------- (a) tready / write enable ----------
+    s.rect(20, 52, 1200, 250, "#f8fbff", "#cbd5e1", 1, 6)
+    s.text(34, 72, "(a) back-pressure and FIFO write enable", 13, 700, "start", QUIET)
+    s.flop(110, 100, "wptr[9:0]", en=True)
+    s.flop(110, 200, "rptr[9:0]", en=True)
+    s.sig(100, 120, "wptr+1"); s.wire([(102, 120), (110, 120)])
+    s.sig(100, 220, "rptr+1"); s.wire([(102, 220), (110, 220)])
+    s.sig(100, 144, "wr_en", color=QUIET); s.sig(100, 244, "data_pop", color=QUIET)
+    s.wire([(184, 120), (230, 120), (230, 150), (250, 150)])
+    s.wire([(184, 220), (230, 220), (230, 176), (250, 176)])
+    e = s.op(250, 163, "−", h=52)
+    s.text(270, 202, "used", 11, 600, "middle", QUIET)
+    s.wire([(e, 163), (320, 163)])
+    e = s.op(320, 163, "512−used ≥ 191")
+    s.wire([(e, 163), (500, 163), (500, 168), (520, 168)])
+    s.sig(310, 244, "dused")
+    e = s.op(320, 240, "< 16")
+    s.wire([(e, 240), (500, 240), (500, 192), (520, 192)])
+    s.and_g(520, 162)
+    s.flop(520, 66, "in_pkt", w=64)
+    s.text(514, 90, "acc ? ~tlast : in_pkt", 10, 400, "end", QUIET, mono=True)
+    s.wire([(584, 86), (620, 86), (620, 150), (640, 150)])
+    s.wire([(556, 180), (640, 180), (640, 186)], arrow=False)
+    s.wire([(640, 186), (642, 186)])
+    s.or_g(640, 150)
+    s.wire([(684, 168), (760, 168)])
+    s.sig(770, 168, "s_tready", "start")
+    s.wire([(720, 168), (720, 212), (820, 212)])
+    s.sig(812, 236, "s_tvalid"); s.wire([(814, 236), (820, 236)])
+    s.and_g(820, 206)
+    s.wire([(856, 224), (900, 224)]); s.text(878, 216, "acc", 11, 600, "middle", QUIET)
+    s.wire([(900, 224), (960, 224), (960, 230), (980, 230)])
+    e = s.op(870, 270, "bidx < 191")
+    s.wire([(e, 270), (960, 270), (960, 254), (980, 254)])
+    s.and_g(980, 224)
+    s.wire([(1016, 242), (1070, 242)]); s.sig(1078, 242, "wr_en", "start")
+    s.text(1070, 280, "push descriptor when acc & tlast", 11, 400, "middle", QUIET)
+
+    # ---------- (b) CRC datapath ----------
+    s.rect(20, 316, 1200, 200, "#fffdf5", "#cbd5e1", 1, 6)
+    s.text(34, 336, "(b) CRC-32 datapath (8 byte stages per beat)", 13, 700, "start", QUIET)
+    s.flop(60, 380, "crc_q[31:0]", en=True)
+    s.mux(180, 372)
+    s.wire([(134, 400), (160, 400), (160, 386), (180, 386)])
+    s.wire([(160, 456), (160, 414), (180, 414)]); s.text(160, 470, "32'hFFFFFFFF", 11, 600, "middle", INK, mono=True)
+    s.sig(194, 498, "in_pkt", "middle", QUIET); s.wire([(194, 488), (194, 422)])
+    x = 230
+    s.wire([(208, 400), (x + 10, 400)])
+    for i, lab in enumerate(["byte 0", "byte 1", "…", "byte 7"]):
+        bx = x + 10 + i * 170
+        if lab == "…":
+            s.text(bx + 50, 404, "· · ·", 14, 700, "middle")
+            s.wire([(bx + 80, 400), (bx + 170, 400)])
+            continue
+        s.box(bx, 376, 96, 48, "crc8()", [lab], "#fff", size=12, lsize=10.5)
+        s.mux(bx + 112, 372)
+        s.wire([(bx + 96, 400), (bx + 104, 400), (bx + 104, 386), (bx + 112, 386)])
+        s.wire([(bx - 4, 400), (bx - 4, 414), (bx + 112, 414)])
+        s.sig(bx + 126, 494, f"tkeep[{ {'byte 0':0,'byte 1':1,'byte 7':7}[lab] }]", "middle", QUIET)
+        s.wire([(bx + 126, 484), (bx + 126, 422)])
+        s.wire([(bx + 140, 400), (bx + 170, 400)])
+    s.text(936, 388, "crc_n", 11, 600, "end", QUIET)
+    s.wire([(910, 400), (960, 400)])
+    e = s.op(960, 400, "== 0xDEBB20E3")
+    s.wire([(e, 400), (1150, 400)]); s.sig(1156, 400, "crc_ok", "start")
+    s.wire([(940, 400), (940, 352), (40, 352), (40, 400), (60, 400)])
+    s.text(500, 348, "crc_q ← crc_n on acc", 11, 400, "middle", QUIET)
+
+    # ---------- (c) length, header capture, descriptor ----------
+    s.rect(20, 530, 1200, 214, "#f9f7ff", "#cbd5e1", 1, 6)
+    s.text(34, 550, "(c) length check, header capture, descriptor push", 13, 700, "start", QUIET)
+    s.flop(60, 590, "len_q[11:0]", en=True)
+    s.mux(180, 582)
+    s.wire([(134, 610), (160, 610), (160, 596), (180, 596)])
+    s.wire([(160, 662), (160, 624), (180, 624)]); s.text(160, 676, "12'd0", 11, 600, "middle", INK, mono=True)
+    e = s.op(240, 610, "+ popcount(tkeep)")
+    s.wire([(208, 610), (240, 610)])
+    s.wire([(e, 610), (420, 610)]); s.text(410, 602, "len_n", 11, 600, "end", QUIET)
+    e1 = s.op(420, 590, "< 64", h=28); e2 = s.op(420, 626, "> 1522", h=28)
+    s.wire([(e1, 590), (520, 590), (520, 596), (540, 596)])
+    s.wire([(e2, 626), (520, 626), (520, 612), (540, 612)])
+    e3 = s.op(420, 666, "bidx ≥ 191", h=28)
+    s.wire([(e3, 666), (530, 666), (530, 628), (540, 628)])
+    s.or_g(540, 590, h=46)
+    s.wire([(584, 613), (640, 613)]); s.sig(648, 613, "len_err", "start")
+    s.box(760, 566, 200, 110, "header regs", ["beat 0: DA[47:0], SA[47:32]", "beat 1: SA[31:0], EtherType, TCI", "vlan = (EtherType == 8100)", "vid = vlan ? TCI[11:0] : PVID"], "#fff", size=12, lsize=10.5)
+    s.box(1000, 566, 200, 110, "descriptor FIFO 16×", ["{DA, SA, vlan, pcp, vid,", "len, nbeats, crc_ok, len_err}", "write: acc & tlast", "read: desc_pop"], "#ede9fe", size=12, lsize=10.5)
+    s.wire([(960, 621), (1000, 621)])
+    s.wire([(700, 613), (730, 613), (730, 700), (1100, 700), (1100, 676)])
+    s.text(900, 716, "crc_ok, len_err, nbeats join the descriptor", 11, 400, "middle", QUIET)
+    s.save("logic_ingress.svg")
+
+
+def logic_fwd():
+    s = Svg(1240, 600, "forwarding decision RTL logic")
+    s.text(620, 32, "Forwarding engine — decision logic (LOOK cycle, combinational)", 18, 700, "middle")
+    # good
+    s.text(34, 70, "(a) frame accepted", 13, 700, "start", QUIET)
+    s.sig(140, 100, "port_en[sel]"); s.wire([(142, 100), (230, 100)])
+    s.sig(140, 128, "len_err"); s.wire([(142, 128), (222, 128)]); s.bubble(226, 128)
+    s.sig(140, 156, "crc_ok"); s.wire([(142, 156), (230, 156)])
+    s.sig(140, 184, "vmask[sel]"); s.wire([(142, 184), (230, 184)])
+    s.p.append(f'<path d="M230 86 H262 A56 56 0 0 1 262 198 H230 Z" fill="#fff" stroke="{EDGE}" stroke-width="1.4"/>')
+    s.wire([(318, 142), (380, 142)]); s.sig(388, 142, "good", "start")
+    s.text(560, 104, "vmask = (vid < 16) ? VLAN_MEMBER[vid] : 0", 11.5, 400, "start", QUIET, mono=True)
+    s.text(560, 128, "drop counters: first failing term in the order", 11.5, 400, "start", QUIET)
+    s.text(560, 146, "port_en → len_err → crc_ok → vmask", 11.5, 400, "start", QUIET, mono=True)
+    s.text(560, 174, "learn_en = (state == LOOK) & good", 11.5, 400, "start", QUIET, mono=True)
+
+    # destination mask
+    s.text(34, 240, "(b) destination mask (4 bits)", 13, 700, "start", QUIET)
+    s.sig(140, 280, "port_en[3:0]"); s.wire([(142, 280), (230, 280)])
+    s.sig(140, 306, "vmask[3:0]"); s.wire([(142, 306), (230, 306)])
+    s.sig(140, 332, "~(1<<sel)"); s.wire([(142, 332), (230, 332)])
+    s.p.append(f'<path d="M230 266 H256 A40 40 0 0 1 256 346 H230 Z" fill="#fff" stroke="{EDGE}" stroke-width="1.4"/>')
+    s.wire([(296, 306), (520, 306)]); s.text(330, 298, "base", 11, 600, "start", QUIET)
+    s.sig(140, 400, "hport[1:0]"); e = s.op(150, 400, "decode 1<<hport")
+    s.wire([(e, 400), (330, 400), (330, 388), (360, 388)])
+    s.wire([(330, 306), (330, 372), (360, 372)])
+    s.and_g(360, 362)
+    s.wire([(396, 380), (440, 380), (440, 340), (520, 340)])
+    s.mux(520, 290, h=64)
+    s.text(470, 372, "", 1)
+    s.mux(600, 340, h=56, top="1", bot="0")
+    s.wire([(548, 322), (570, 322), (570, 354), (600, 354)])
+    s.sig(592, 382, "4'b0"); s.wire([(594, 382), (600, 382)])
+    s.wire([(628, 368), (700, 368)]); s.text(664, 360, "dmask", 11, 600, "middle", QUIET)
+    s.or_g(440, 440)
+    s.sig(420, 448, "is_mc"); s.wire([(422, 448), (442, 448)])
+    s.sig(420, 470, "!hit"); s.wire([(422, 470), (442, 470)])
+    s.wire([(484, 458), (534, 458), (534, 348)])
+    s.text(540, 476, "flood", 11, 600, "start", QUIET)
+    s.op(560, 520, "flood | (hport != sel)")
+    s.wire([(614, 503), (614, 392)])
+    s.text(470, 296, "1: flood", 10.5, 400, "end", QUIET)
+    s.text(470, 334, "0: unicast", 10.5, 400, "end", QUIET)
+
+    # space check
+    s.text(740, 240, "(c) per-port space check  (× 4 egress ports)", 13, 700, "start", QUIET)
+    s.sig(796, 300, "free[e][cls]"); s.wire([(798, 300), (810, 300)])
+    e = s.op(810, 312, "≥", h=40)
+    s.sig(796, 324, "nbeats"); s.wire([(798, 324), (810, 324)])
+    s.wire([(e, 312), (930, 312), (930, 322), (960, 322)])
+    s.wire([(700, 368), (930, 368), (930, 346), (960, 346)])
+    s.text(938, 386, "dmask[e]", 11, 600, "start", QUIET)
+    s.and_g(960, 316, h=40)
+    s.wire([(998, 336), (1040, 336), (1040, 344), (1060, 344)])
+    s.sig(1052, 372, "good"); s.wire([(1054, 372), (1060, 372)])
+    s.and_g(1060, 338, h=44)
+    s.wire([(1100, 360), (1150, 360)]); s.sig(1156, 360, "fmask[e]", "start")
+    s.text(980, 440, "full[e] = dmask[e] & good & ~(free ≥ nbeats)", 11.5, 400, "middle", QUIET, mono=True)
+    s.text(980, 462, "→ DROP_FULL[e]++,   cmask ← fmask at LOOK", 11.5, 400, "middle", QUIET, mono=True)
+    s.text(980, 500, "cls = pcp[2:1]", 11.5, 400, "middle", QUIET, mono=True)
+    s.save("logic_fwd.svg")
+
+
+def logic_egress():
+    s = Svg(1240, 560, "ns_egress RTL logic")
+    s.text(620, 32, "ns_egress — RTL logic (one port)", 18, 700, "middle")
+    # queues
+    for i in range(4):
+        y = 70 + 62 * i
+        s.rect(60, y, 170, 48, "#dcfce7", rx=4)
+        s.text(145, y + 20, f"class {i} FIFO 256×73", 11.5, 700, "middle")
+        s.text(145, y + 37, f"wptr[{i}] rptr[{i}] pkts[{i}]", 10.5, 400, "middle", QUIET, mono=True)
+        s.wire([(230, y + 24), (300, y + 24)])
+        e = s.op(300, y + 24, "pkts != 0", h=28)
+        s.wire([(e, y + 24), (420, y + 24)])
+    s.sig(50, 60, "wr_en, wr_cls, wr_last", "start", QUIET)
+    s.text(470, 75, "has_pkt[3:0]", 11, 600, "middle", QUIET)
+    # scheduler
+    s.rect(420, 86, 330, 220, "#fff", rx=6)
+    s.text(585, 108, "ns_sched", 14, 700, "middle")
+    s.box(436, 120, 140, 70, "priority enc.", ["highest set bit", "(strict)"], "#fff7ed", size=12, lsize=10.5)
+    s.box(436, 210, 140, 80, "WRR search", ["from ptr: has_pkt", "& credit != 0", "credit[c] reg ×4"], "#fff7ed", size=12, lsize=10.5)
+    s.mux(610, 160, h=90, top="0", bot="1")
+    s.wire([(576, 155), (594, 155), (594, 178), (610, 178)])
+    s.wire([(576, 250), (594, 250), (594, 232), (610, 232)])
+    s.sig(624, 290, "mode", "middle", QUIET); s.wire([(624, 280), (624, 240)])
+    s.wire([(638, 205), (770, 205)]); s.text(704, 197, "gnt_v, gnt_c", 11, 600, "middle", QUIET)
+    # take logic
+    s.flop(940, 80, "in_tx")
+    s.bubble(1022, 100)
+    s.wire([(1026, 100), (1060, 100), (1060, 132), (800, 132), (800, 190), (820, 190)])
+    s.wire([(770, 205), (790, 205), (790, 214), (820, 214)])
+    s.and_g(820, 186)
+    s.wire([(856, 204), (890, 204), (890, 274), (910, 274)]); s.text(874, 196, "take", 11, 600, "middle", QUIET)
+    s.flop(910, 230, "cur[1:0]", en=True)
+    s.wire([(780, 205), (780, 250), (910, 250)], arrow=True)
+    s.text(786, 266, "gnt_c", 10.5, 600, "start", QUIET)
+    s.text(960, 316, "cur ← gnt_c on take", 10.5, 400, "middle", QUIET)
+    s.text(985, 168, "set on take, clear on pop & last", 10.5, 400, "middle", QUIET)
+    # read mux
+    s.p.append(f'<polygon points="420,360 470,376 470,488 420,504" fill="#fff" stroke="{EDGE}" stroke-width="1.4"/>')
+    s.text(445, 436, "4:1", 11, 700, "middle")
+    for i in range(4):
+        s.wire([(250, 374 + 36 * i), (420, 374 + 36 * i)])
+        s.sig(244, 374 + 36 * i, f"head of class {i}")
+    s.wire([(984, 250), (1010, 250), (1010, 530), (445, 530), (445, 496)])
+    s.text(700, 524, "cur selects the queue being sent", 10.5, 400, "middle", QUIET)
+    s.wire([(470, 432), (560, 432)])
+    s.sig(568, 410, "tdata, tkeep, tlast = head", "start")
+    s.sig(568, 434, "tvalid = in_tx", "start")
+    s.sig(568, 458, "pop = in_tx & tready", "start")
+    s.sig(568, 482, "tx_pkt_done = pop & tlast", "start")
+    s.text(1120, 400, "pkts[c]: +1 when the last beat", 11, 400, "middle", QUIET)
+    s.text(1120, 418, "of a frame is written,", 11, 400, "middle", QUIET)
+    s.text(1120, 436, "−1 when it is popped", 11, 400, "middle", QUIET)
+    s.text(1120, 466, "free[c] = 256 − (wptr − rptr)", 11, 400, "middle", QUIET, mono=True)
+    s.save("logic_egress.svg")
+
 
 if __name__ == "__main__":
     pinout(); block_diagram(); fwd_flow(); tb_arch()
+    logic_ingress(); logic_fwd(); logic_egress()
     print("written:", ", ".join(p.name for p in sorted(OUT.glob("*.svg"))))

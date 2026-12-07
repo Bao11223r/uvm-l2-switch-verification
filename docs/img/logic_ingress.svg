@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 760" width="1240" height="760" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="ns_ingress RTL logic">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker><marker id="q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1240" height="760" fill="#ffffff"/>
+<text x="620" y="32" font-size="18" font-weight="700" text-anchor="middle" fill="#0f172a">ns_ingress — RTL logic (one port)</text>
+<rect x="20" y="52" width="1200" height="250" rx="6" fill="#f8fbff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="34" y="72" font-size="13" font-weight="700" text-anchor="start" fill="#475569">(a) back-pressure and FIFO write enable</text>
+<rect x="110" y="100" width="74" height="58" rx="3" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="116" y="124" font-size="11" font-weight="600" text-anchor="start" fill="#0f172a">D</text>
+<text x="178" y="124" font-size="11" font-weight="600" text-anchor="end" fill="#0f172a">Q</text>
+<path d="M110 142 L119 148 L110 154" fill="none" stroke="#334155" stroke-width="1.2"/>
+<text x="116" y="144" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">EN</text>
+<text x="147.0" y="94" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">wptr[9:0]</text>
+<rect x="110" y="200" width="74" height="58" rx="3" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="116" y="224" font-size="11" font-weight="600" text-anchor="start" fill="#0f172a">D</text>
+<text x="178" y="224" font-size="11" font-weight="600" text-anchor="end" fill="#0f172a">Q</text>
+<path d="M110 242 L119 248 L110 254" fill="none" stroke="#334155" stroke-width="1.2"/>
+<text x="116" y="244" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">EN</text>
+<text x="147.0" y="194" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">rptr[9:0]</text>
+<text x="100" y="124" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">wptr+1</text>
+<path d="M102 120 L110 120" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="100" y="224" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">rptr+1</text>
+<path d="M102 220 L110 220" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="100" y="148" font-size="11.5" font-weight="600" text-anchor="end" fill="#475569" font-family="Menlo, Consolas, monospace">wr_en</text>
+<text x="100" y="248" font-size="11.5" font-weight="600" text-anchor="end" fill="#475569" font-family="Menlo, Consolas, monospace">data_pop</text>
+<path d="M184 120 L230 120 L230 150 L250 150" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M184 220 L230 220 L230 176 L250 176" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="250" y="137.0" width="34" height="52" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="267.0" y="167" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">−</text>
+<text x="270" y="202" font-size="11" font-weight="600" text-anchor="middle" fill="#475569">used</text>
+<path d="M284 163 L320 163" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="320" y="146.0" width="106" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="373.0" y="167" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">512−used ≥ 191</text>
+<path d="M426 163 L500 163 L500 168 L520 168" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="310" y="248" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">dused</text>
+<rect x="320" y="223.0" width="36" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="338.0" y="244" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">&lt; 16</text>
+<path d="M356 240 L500 240 L500 192 L520 192" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M520 162 H538 A18.0 18.0 0 0 1 538 198 H520 Z" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<rect x="520" y="66" width="64" height="58" rx="3" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="526" y="90" font-size="11" font-weight="600" text-anchor="start" fill="#0f172a">D</text>
+<text x="578" y="90" font-size="11" font-weight="600" text-anchor="end" fill="#0f172a">Q</text>
+<path d="M520 108 L529 114 L520 120" fill="none" stroke="#334155" stroke-width="1.2"/>
+<text x="552.0" y="60" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">in_pkt</text>
+<text x="514" y="90" font-size="10" font-weight="400" text-anchor="end" fill="#475569" font-family="Menlo, Consolas, monospace">acc ? ~tlast : in_pkt</text>
+<path d="M584 86 L620 86 L620 150 L640 150" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M556 180 L640 180 L640 186" fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M640 186 L642 186" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M640 150 Q652 168.0 640 186 Q670 186 684 168.0 Q670 150 640 150 Z" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<path d="M684 168 L760 168" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="770" y="172" font-size="11.5" font-weight="600" text-anchor="start" fill="#0f172a" font-family="Menlo, Consolas, monospace">s_tready</text>
+<path d="M720 168 L720 212 L820 212" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="812" y="240" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">s_tvalid</text>
+<path d="M814 236 L820 236" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M820 206 H838 A18.0 18.0 0 0 1 838 242 H820 Z" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<path d="M856 224 L900 224" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="878" y="216" font-size="11" font-weight="600" text-anchor="middle" fill="#475569">acc</text>
+<path d="M900 224 L960 224 L960 230 L980 230" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="870" y="253.0" width="78" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="909.0" y="274" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">bidx &lt; 191</text>
+<path d="M948 270 L960 270 L960 254 L980 254" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M980 224 H998 A18.0 18.0 0 0 1 998 260 H980 Z" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<path d="M1016 242 L1070 242" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="1078" y="246" font-size="11.5" font-weight="600" text-anchor="start" fill="#0f172a" font-family="Menlo, Consolas, monospace">wr_en</text>
+<text x="1070" y="280" font-size="11" font-weight="400" text-anchor="middle" fill="#475569">push descriptor when acc &amp; tlast</text>
+<rect x="20" y="316" width="1200" height="200" rx="6" fill="#fffdf5" stroke="#cbd5e1" stroke-width="1"/>
+<text x="34" y="336" font-size="13" font-weight="700" text-anchor="start" fill="#475569">(b) CRC-32 datapath (8 byte stages per beat)</text>
+<rect x="60" y="380" width="74" height="58" rx="3" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="66" y="404" font-size="11" font-weight="600" text-anchor="start" fill="#0f172a">D</text>
+<text x="128" y="404" font-size="11" font-weight="600" text-anchor="end" fill="#0f172a">Q</text>
+<path d="M60 422 L69 428 L60 434" fill="none" stroke="#334155" stroke-width="1.2"/>
+<text x="66" y="424" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">EN</text>
+<text x="97.0" y="374" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">crc_q[31:0]</text>
+<polygon points="180,372 208,384 208,416 180,428" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="185" y="390" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">1</text>
+<text x="185" y="418" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">0</text>
+<path d="M134 400 L160 400 L160 386 L180 386" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M160 456 L160 414 L180 414" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="160" y="470" font-size="11" font-weight="600" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">32'hFFFFFFFF</text>
+<text x="194" y="502" font-size="11.5" font-weight="600" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">in_pkt</text>
+<path d="M194 488 L194 422" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M208 400 L240 400" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="240" y="376" width="96" height="48" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="288.0" y="396" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">crc8()</text>
+<text x="288.0" y="414" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">byte 0</text>
+<polygon points="352,372 380,384 380,416 352,428" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="357" y="390" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">1</text>
+<text x="357" y="418" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">0</text>
+<path d="M336 400 L344 400 L344 386 L352 386" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M236 400 L236 414 L352 414" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="366" y="498" font-size="11.5" font-weight="600" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">tkeep[0]</text>
+<path d="M366 484 L366 422" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M380 400 L410 400" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="410" y="376" width="96" height="48" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="458.0" y="396" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">crc8()</text>
+<text x="458.0" y="414" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">byte 1</text>
+<polygon points="522,372 550,384 550,416 522,428" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="527" y="390" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">1</text>
+<text x="527" y="418" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">0</text>
+<path d="M506 400 L514 400 L514 386 L522 386" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M406 400 L406 414 L522 414" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="536" y="498" font-size="11.5" font-weight="600" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">tkeep[1]</text>
+<path d="M536 484 L536 422" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M550 400 L580 400" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="630" y="404" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">· · ·</text>
+<path d="M660 400 L750 400" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="750" y="376" width="96" height="48" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="798.0" y="396" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">crc8()</text>
+<text x="798.0" y="414" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">byte 7</text>
+<polygon points="862,372 890,384 890,416 862,428" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="867" y="390" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">1</text>
+<text x="867" y="418" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">0</text>
+<path d="M846 400 L854 400 L854 386 L862 386" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M746 400 L746 414 L862 414" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="876" y="498" font-size="11.5" font-weight="600" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">tkeep[7]</text>
+<path d="M876 484 L876 422" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M890 400 L920 400" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="936" y="388" font-size="11" font-weight="600" text-anchor="end" fill="#475569">crc_n</text>
+<path d="M910 400 L960 400" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="960" y="383.0" width="99" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="1009.5" y="404" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">== 0xDEBB20E3</text>
+<path d="M1059 400 L1150 400" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="1156" y="404" font-size="11.5" font-weight="600" text-anchor="start" fill="#0f172a" font-family="Menlo, Consolas, monospace">crc_ok</text>
+<path d="M940 400 L940 352 L40 352 L40 400 L60 400" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="500" y="348" font-size="11" font-weight="400" text-anchor="middle" fill="#475569">crc_q ← crc_n on acc</text>
+<rect x="20" y="530" width="1200" height="214" rx="6" fill="#f9f7ff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="34" y="550" font-size="13" font-weight="700" text-anchor="start" fill="#475569">(c) length check, header capture, descriptor push</text>
+<rect x="60" y="590" width="74" height="58" rx="3" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="66" y="614" font-size="11" font-weight="600" text-anchor="start" fill="#0f172a">D</text>
+<text x="128" y="614" font-size="11" font-weight="600" text-anchor="end" fill="#0f172a">Q</text>
+<path d="M60 632 L69 638 L60 644" fill="none" stroke="#334155" stroke-width="1.2"/>
+<text x="66" y="634" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">EN</text>
+<text x="97.0" y="584" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">len_q[11:0]</text>
+<polygon points="180,582 208,594 208,626 180,638" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="185" y="600" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">1</text>
+<text x="185" y="628" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">0</text>
+<path d="M134 610 L160 610 L160 596 L180 596" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M160 662 L160 624 L180 624" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="160" y="676" font-size="11" font-weight="600" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">12'd0</text>
+<rect x="240" y="593.0" width="127" height="34" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="303.5" y="614" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">+ popcount(tkeep)</text>
+<path d="M208 610 L240 610" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M367 610 L420 610" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="410" y="602" font-size="11" font-weight="600" text-anchor="end" fill="#475569">len_n</text>
+<rect x="420" y="576.0" width="36" height="28" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="438.0" y="594" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">&lt; 64</text>
+<rect x="420" y="612.0" width="50" height="28" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="445.0" y="630" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">&gt; 1522</text>
+<path d="M456 590 L520 590 L520 596 L540 596" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M470 626 L520 626 L520 612 L540 612" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="420" y="652.0" width="78" height="28" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="459.0" y="670" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">bidx ≥ 191</text>
+<path d="M498 666 L530 666 L530 628 L540 628" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M540 590 Q552 613.0 540 636 Q570 636 584 613.0 Q570 590 540 590 Z" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<path d="M584 613 L640 613" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="648" y="617" font-size="11.5" font-weight="600" text-anchor="start" fill="#0f172a" font-family="Menlo, Consolas, monospace">len_err</text>
+<rect x="760" y="566" width="200" height="110" rx="8" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="860.0" y="586" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">header regs</text>
+<text x="860.0" y="604" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">beat 0: DA[47:0], SA[47:32]</text>
+<text x="860.0" y="620" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">beat 1: SA[31:0], EtherType, TCI</text>
+<text x="860.0" y="636" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">vlan = (EtherType == 8100)</text>
+<text x="860.0" y="652" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">vid = vlan ? TCI[11:0] : PVID</text>
+<rect x="1000" y="566" width="200" height="110" rx="8" fill="#ede9fe" stroke="#334155" stroke-width="1.4"/>
+<text x="1100.0" y="586" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">descriptor FIFO 16×</text>
+<text x="1100.0" y="604" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">{DA, SA, vlan, pcp, vid,</text>
+<text x="1100.0" y="620" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">len, nbeats, crc_ok, len_err}</text>
+<text x="1100.0" y="636" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">write: acc &amp; tlast</text>
+<text x="1100.0" y="652" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">read: desc_pop</text>
+<path d="M960 621 L1000 621" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M700 613 L730 613 L730 700 L1100 700 L1100 676" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="900" y="716" font-size="11" font-weight="400" text-anchor="middle" fill="#475569">crc_ok, len_err, nbeats join the descriptor</text>
+</svg>

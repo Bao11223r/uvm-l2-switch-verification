@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 560" width="1240" height="560" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="ns_egress RTL logic">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker><marker id="q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1240" height="560" fill="#ffffff"/>
+<text x="620" y="32" font-size="18" font-weight="700" text-anchor="middle" fill="#0f172a">ns_egress — RTL logic (one port)</text>
+<rect x="60" y="70" width="170" height="48" rx="4" fill="#dcfce7" stroke="#334155" stroke-width="1.4"/>
+<text x="145" y="90" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">class 0 FIFO 256×73</text>
+<text x="145" y="107" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">wptr[0] rptr[0] pkts[0]</text>
+<path d="M230 94 L300 94" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="300" y="80.0" width="71" height="28" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="335.5" y="98" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">pkts != 0</text>
+<path d="M371 94 L420 94" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="60" y="132" width="170" height="48" rx="4" fill="#dcfce7" stroke="#334155" stroke-width="1.4"/>
+<text x="145" y="152" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">class 1 FIFO 256×73</text>
+<text x="145" y="169" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">wptr[1] rptr[1] pkts[1]</text>
+<path d="M230 156 L300 156" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="300" y="142.0" width="71" height="28" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="335.5" y="160" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">pkts != 0</text>
+<path d="M371 156 L420 156" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="60" y="194" width="170" height="48" rx="4" fill="#dcfce7" stroke="#334155" stroke-width="1.4"/>
+<text x="145" y="214" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">class 2 FIFO 256×73</text>
+<text x="145" y="231" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">wptr[2] rptr[2] pkts[2]</text>
+<path d="M230 218 L300 218" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="300" y="204.0" width="71" height="28" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="335.5" y="222" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">pkts != 0</text>
+<path d="M371 218 L420 218" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="60" y="256" width="170" height="48" rx="4" fill="#dcfce7" stroke="#334155" stroke-width="1.4"/>
+<text x="145" y="276" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">class 3 FIFO 256×73</text>
+<text x="145" y="293" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">wptr[3] rptr[3] pkts[3]</text>
+<path d="M230 280 L300 280" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="300" y="266.0" width="71" height="28" rx="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="335.5" y="284" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Menlo, Consolas, monospace">pkts != 0</text>
+<path d="M371 280 L420 280" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="50" y="64" font-size="11.5" font-weight="600" text-anchor="start" fill="#475569" font-family="Menlo, Consolas, monospace">wr_en, wr_cls, wr_last</text>
+<text x="470" y="75" font-size="11" font-weight="600" text-anchor="middle" fill="#475569">has_pkt[3:0]</text>
+<rect x="420" y="86" width="330" height="220" rx="6" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="585" y="108" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">ns_sched</text>
+<rect x="436" y="120" width="140" height="70" rx="8" fill="#fff7ed" stroke="#334155" stroke-width="1.4"/>
+<text x="506.0" y="140" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">priority enc.</text>
+<text x="506.0" y="158" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">highest set bit</text>
+<text x="506.0" y="174" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">(strict)</text>
+<rect x="436" y="210" width="140" height="80" rx="8" fill="#fff7ed" stroke="#334155" stroke-width="1.4"/>
+<text x="506.0" y="230" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">WRR search</text>
+<text x="506.0" y="248" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">from ptr: has_pkt</text>
+<text x="506.0" y="264" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">&amp; credit != 0</text>
+<text x="506.0" y="280" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">credit[c] reg ×4</text>
+<polygon points="610,160 638,172 638,238 610,250" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="615" y="178" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">0</text>
+<text x="615" y="240" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">1</text>
+<path d="M576 155 L594 155 L594 178 L610 178" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M576 250 L594 250 L594 232 L610 232" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="624" y="294" font-size="11.5" font-weight="600" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">mode</text>
+<path d="M624 280 L624 240" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M638 205 L770 205" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="704" y="197" font-size="11" font-weight="600" text-anchor="middle" fill="#475569">gnt_v, gnt_c</text>
+<rect x="940" y="80" width="74" height="58" rx="3" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="946" y="104" font-size="11" font-weight="600" text-anchor="start" fill="#0f172a">D</text>
+<text x="1008" y="104" font-size="11" font-weight="600" text-anchor="end" fill="#0f172a">Q</text>
+<path d="M940 122 L949 128 L940 134" fill="none" stroke="#334155" stroke-width="1.2"/>
+<text x="977.0" y="74" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">in_tx</text>
+<circle cx="1022" cy="100" r="4" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<path d="M1026 100 L1060 100 L1060 132 L800 132 L800 190 L820 190" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M770 205 L790 205 L790 214 L820 214" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M820 186 H838 A18.0 18.0 0 0 1 838 222 H820 Z" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<path d="M856 204 L890 204 L890 274 L910 274" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="874" y="196" font-size="11" font-weight="600" text-anchor="middle" fill="#475569">take</text>
+<rect x="910" y="230" width="74" height="58" rx="3" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="916" y="254" font-size="11" font-weight="600" text-anchor="start" fill="#0f172a">D</text>
+<text x="978" y="254" font-size="11" font-weight="600" text-anchor="end" fill="#0f172a">Q</text>
+<path d="M910 272 L919 278 L910 284" fill="none" stroke="#334155" stroke-width="1.2"/>
+<text x="916" y="274" font-size="10" font-weight="600" text-anchor="start" fill="#0f172a">EN</text>
+<text x="947.0" y="224" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f172a">cur[1:0]</text>
+<path d="M780 205 L780 250 L910 250" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="786" y="266" font-size="10.5" font-weight="600" text-anchor="start" fill="#475569">gnt_c</text>
+<text x="960" y="316" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">cur ← gnt_c on take</text>
+<text x="985" y="168" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">set on take, clear on pop &amp; last</text>
+<polygon points="420,360 470,376 470,488 420,504" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+<text x="445" y="436" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">4:1</text>
+<path d="M250 374 L420 374" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="244" y="378" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">head of class 0</text>
+<path d="M250 410 L420 410" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="244" y="414" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">head of class 1</text>
+<path d="M250 446 L420 446" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="244" y="450" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">head of class 2</text>
+<path d="M250 482 L420 482" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="244" y="486" font-size="11.5" font-weight="600" text-anchor="end" fill="#0f172a" font-family="Menlo, Consolas, monospace">head of class 3</text>
+<path d="M984 250 L1010 250 L1010 530 L445 530 L445 496" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="700" y="524" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">cur selects the queue being sent</text>
+<path d="M470 432 L560 432" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="568" y="414" font-size="11.5" font-weight="600" text-anchor="start" fill="#0f172a" font-family="Menlo, Consolas, monospace">tdata, tkeep, tlast = head</text>
+<text x="568" y="438" font-size="11.5" font-weight="600" text-anchor="start" fill="#0f172a" font-family="Menlo, Consolas, monospace">tvalid = in_tx</text>
+<text x="568" y="462" font-size="11.5" font-weight="600" text-anchor="start" fill="#0f172a" font-family="Menlo, Consolas, monospace">pop = in_tx &amp; tready</text>
+<text x="568" y="486" font-size="11.5" font-weight="600" text-anchor="start" fill="#0f172a" font-family="Menlo, Consolas, monospace">tx_pkt_done = pop &amp; tlast</text>
+<text x="1120" y="400" font-size="11" font-weight="400" text-anchor="middle" fill="#475569">pkts[c]: +1 when the last beat</text>
+<text x="1120" y="418" font-size="11" font-weight="400" text-anchor="middle" fill="#475569">of a frame is written,</text>
+<text x="1120" y="436" font-size="11" font-weight="400" text-anchor="middle" fill="#475569">−1 when it is popped</text>
+<text x="1120" y="466" font-size="11" font-weight="400" text-anchor="middle" fill="#475569" font-family="Menlo, Consolas, monospace">free[c] = 256 − (wptr − rptr)</text>
+</svg>

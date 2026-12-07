@@ -43,6 +43,20 @@ The full pin list and timing are in [spec.md](spec.md#pin-description).
 
 ![Forwarding FSM and decision flow](img/fwd_flow.svg)
 
+### RTL logic diagrams
+
+Ingress: back-pressure, FIFO write enable, CRC datapath, length check and descriptor push.
+
+![ns_ingress RTL logic](img/logic_ingress.svg)
+
+Forwarding engine: frame acceptance, destination mask and per-port space check.
+
+![Forwarding decision RTL logic](img/logic_fwd.svg)
+
+Egress: class queues, scheduler, frame-start (`take`) logic and output mux.
+
+![ns_egress RTL logic](img/logic_egress.svg)
+
 ### Interface → verification component
 
 | DUT pins | Protocol | Driven / observed by | Protocol checker |

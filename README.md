@@ -29,6 +29,8 @@ and four QoS classes, scheduled with strict priority or WRR.
 
 ![NetSwitch block diagram](docs/img/block_diagram.svg)
 
+RTL-level logic diagrams of the ingress, forwarding decision and egress: [docs/spec.md](docs/spec.md#rtl-logic).
+
 | Feature | Behaviour |
 | --- | --- |
 | Ingress | 512-beat FIFO per port. Back-pressure through `tready`, so frames are never dropped at ingress. |
