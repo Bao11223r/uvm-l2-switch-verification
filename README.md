@@ -1,123 +1,156 @@
-# netswitch-dv
+# UVM Verification of a 4-Port Layer-2 Ethernet Switch
 
-UVM testbench for a small 4-port Ethernet switch. I built this as a portfolio project
-while preparing for design verification interviews. Networking chips are what I'd most
-like to work on, so a switch made more sense than another FIFO or UART.
+Block-level verification of a store-and-forward L2 switch (NetSwitch) with
+SystemVerilog/UVM, SVA and formal. The DUT exposes four 64-bit AXI4-Stream ports and
+an APB3 register interface. It implements MAC learning with aging, 802.1Q VLAN filtering
+and four QoS classes, scheduled with strict priority or WRR.
 
-The DUT is deliberately small (about 900 lines of RTL). The interesting part is the
-verification around it.
+| | |
+| --- | --- |
+| **DUT** | 4 ports, AXI4-Stream 64-bit, APB3, 64-entry MAC table, VLAN, 4 classes/port, 28 counters |
+| **Methodology** | UVM 1.2, constrained-random, coverage-driven, RAL, SVA, formal (SymbiYosys) |
+| **Simulators** | Vivado xsim (Windows), Questa / VCS / Xcelium (Linux) |
+| **Status** | RTL and testbench complete; first simulation run is the next step (see [Status](#status)) |
 
-## The DUT in one paragraph
+## Contents
 
-Four ports. Frames come in on 64-bit AXI4-Stream, get buffered per port, and a single
-forwarding engine walks the ports round-robin. It looks up the destination MAC in a
-64-entry table (learned from source addresses, with aging), applies 802.1Q VLAN
-membership, and copies the frame into one of four class queues on each output port.
-The output side picks a class by strict priority or WRR. Everything is configured over
-APB, and there are 28 statistics counters. Full details are in
-[docs/spec.md](docs/spec.md).
+- [DUT overview](#dut-overview)
+- [Testbench architecture](#testbench-architecture)
+- [Verification strategy](#verification-strategy)
+- [Test suite](#test-suite)
+- [Bug injection](#bug-injection)
+- [Repository structure](#repository-structure)
+- [Getting started](#getting-started)
+- [Status](#status)
 
-```
-RX x4 -> ingress (FIFO, header parse, CRC, length) -> forwarding engine + MAC table
-      -> egress x4 (4 class queues, strict/WRR) -> TX x4
-APB  -> CSR (config, counters, interrupt status)
-```
-
-## How it was put together
-
-**Spec first.** The spec and register map were written before any RTL. That made it
-obvious early on which behaviours needed a decision, for example:
-- whether a frame whose learned port is its own source gets dropped or flooded (dropped);
-- whether learning happens on bad frames (it doesn't);
-- what happens when only some of a flood's destination queues are full (only those copies
-  are dropped, and each one is counted at the egress port).
-
-**RTL kept boring on purpose.** Store-and-forward, one frame through the engine at a
-time, and one beat per cycle. Ingress never drops: it holds `tready` low until a
-max-size frame fits. That keeps the reference model simple, so most of the effort could
-go into the checking.
-
-**Testbench.** Standard UVM layout:
-- AXIS agents: master on RX, monitor plus random `tready` on TX.
-- An APB agent driving a RAL model.
-- A reference model that reads its configuration from the RAL mirror.
-- A scoreboard, coverage, and SVA in the interfaces plus `bind` files.
-
-Three problems took most of the thinking:
-
-1. *What order can the scoreboard actually demand?* Frames from different sources, or
-   in different classes, can legally come out in any interleaving. So the expected
-   queues are keyed by `[egress][source][class]`, and order is only enforced inside one
-   queue. Class priority is checked where the decision is made, with an assertion on
-   the egress scheduler.
-2. *MAC learning races.* If port 1 sends to an address at the same moment port 2
-   teaches it, whether the frame floods or goes unicast depends on the arbitration
-   cycle. The fix was in stimulus, not the model: every port owns a fixed set of source
-   addresses, and every test learns all of them first. The one test that deliberately
-   overflows the table switches the model to a relaxed mode, where a unicast may go to
-   any legal port.
-3. *Drops under congestion are timing dependent.* In the QoS and back-pressure tests,
-   the scoreboard counts frames it never sees as "lost" instead of failing. At the end
-   of the test, the lost count per port has to equal the DUT's `DROP_FULL` counter,
-   read back through RAL.
-
-Every traffic test finishes by reading all 28 counters and comparing them against the
-model and the scoreboard. It's cheap to do and catches a whole class of bugs.
-
-**Bug injection.** There are eight deliberate bugs behind `` `ifdef BUG_* `` in the RTL:
-CRC ignoring `tkeep`, wrong PVID, flooding back to the source, an off-by-one in the queue
-space check, inverted strict priority, a W1C that clears every bit, learning from bad
-frames, and aging that ignores refreshes. Each one maps to the checker that should catch
-it ([docs/bug_log.md](docs/bug_log.md)). `scripts/regress.py --bugs` runs the campaign.
-
-**Formal on one block.** The scheduler is small and has a property you can actually
-prove: a grant always points at a non-empty class, strict mode never skips a higher
-class, and WRR always grants again in the cycle after it refills its credits. That's
-in `formal/` (SymbiYosys).
-
-### Things caught before the first simulation
-
-- **Free-space bug in the egress queue.** The free-space calculation was first written
-  as `10'(QDEPTH) - 10'(wptr - rptr)`. Inside a size cast the subtraction is done at 10
-  bits, so once the 9-bit pointers wrap, the result is wrong. It now goes through a
-  9-bit intermediate variable.
-- **Partially indexed `foreach` in the scoreboard.** Loops like
-  `foreach (q[p][s][c][i])` were being used to walk one queue. Simulators can read every
-  index as a loop variable, so they were rewritten as plain `for` loops.
-- **CRC check.** The CRC residue constant (`0xDEBB20E3`) and the byte order of the FCS
-  are checked against zlib by `scripts/test_crc.py`.
-
-## Where it stands
-
-The RTL and testbench are complete, and the CRC model is checked in Python. **The first
-full simulation pass in Vivado xsim is the next step.** No regression numbers are listed
-here yet because none exist. This section will be updated with real results and the
-bugs found.
-
-Plan from here:
-1. Get `ns_ral_reset_test` and `ns_sanity_test` clean in xsim.
-2. Bring up the remaining tests one at a time and log every real bug in `docs/bug_log.md`.
-3. Run 50 seeds per test, close coverage, and write waivers into `docs/vplan.md`.
-4. Confirm all eight injected bugs are caught.
-
-## Layout
+## DUT overview
 
 ```
-rtl/        DUT
-tb/ifs/     AXIS and APB interfaces with protocol assertions
-tb/env/     frame item, agents, RAL model, reference model, scoreboard, coverage, env
-tb/seq/     per-port traffic sequence, scenario virtual sequences
-tb/tests/   tests
-tb/sva/     white-box assertions (bind)
-formal/     SymbiYosys harness for the scheduler
-scripts/    regress.py, test_crc.py
-sim/        file list, run_xsim.bat (Windows/Vivado), Makefile (Questa/VCS/Xcelium)
-docs/       spec + register map, verification plan, bug log
+           +-------------+     +---------------------+     +---------------------+
+ RX0..3 -->| ns_ingress  |---->| forwarding engine   |---->| ns_egress x4        |--> TX0..3
+ AXIS x4   | FIFO, parse |     | round-robin, VLAN,  |     | 4 class queues,     |    AXIS x4
+           | CRC, length |     | drop logic          |     | strict / WRR sched. |
+           +-------------+     +----------+----------+     +---------------------+
+                                          |
+                                   ns_mac_table (64 entries, learning, aging)
+
+ APB3 ----> ns_csr (configuration, statistics counters, interrupt status)
 ```
 
-## Running
+| Feature | Behaviour |
+| --- | --- |
+| Ingress | 512-beat FIFO per port. Back-pressure through `tready`, so frames are never dropped at ingress. |
+| Frame checks | CRC-32 (IEEE 802.3) and length (64 to 1522 bytes). |
+| Forwarding | Known unicast goes to the learned port. Broadcast, multicast and unknown unicast are flooded. A frame is never sent back to its source port. |
+| VLAN | 802.1Q tag parsing, PVID for untagged frames, per-VID port membership (VID 0-15). |
+| MAC table | Learns only from good frames. Round-robin replacement when full. Programmable aging period. |
+| QoS | Class = PCP[2:1]. Per-class queues, strict priority or WRR with programmable weights. |
+| Statistics | RX, TX and five drop-reason counters per port; W1C interrupt status. |
 
-Windows, Vivado simulator:
+The full specification and register map are in [docs/spec.md](docs/spec.md).
+
+## Testbench architecture
+
+```
+                  +--------------------------- ns_env ---------------------------+
+                  |                                                              |
+  virtual seq --> | axis_agent x4 (RX, active) ---+--> ns_ref_model --+          |
+                  |                               |   (RAL mirror)    |          |
+                  | apb_agent --> RAL model       |                   v          |
+                  |     (adapter, predictor)      |            ns_scoreboard <---+-- axis_agent x4
+                  |                               +--> ns_coverage               |   (TX, passive + tready)
+                  +--------------------------------------------------------------+
+  SVA: AXIS/APB protocol checkers in interfaces, white-box properties via bind
+```
+
+| Component | Description |
+| --- | --- |
+| `axis_agent` | Active on RX (frame driver), passive on TX with a randomized `tready` generator. Reused for all eight ports through a config object. |
+| `apb_agent` + RAL | Register model with explicit prediction. Used for configuration, the built-in register sequences and counter read-back. |
+| `ns_ref_model` | Predicts the destination set or drop reason for every frame. Takes its configuration from the RAL mirror, so it always matches what the test programmed. |
+| `ns_scoreboard` | Expected queues keyed by `[egress][source][class]`. Supports mandatory, optional and allowed-loss entries. |
+| `ns_coverage` | Frame length (including partial last beat), VLAN/PCP, DA type, drop reason, source-to-destination paths. |
+
+## Verification strategy
+
+### Checking
+
+- **Ordering.** Order is enforced only within one (egress, source, class) queue.
+  Interleaving across sources and classes depends on arbitration and is legal, so it is
+  not checked by the scoreboard. Class priority is checked by an assertion on the egress
+  scheduler instead.
+- **Deterministic learning.** Each port owns a fixed set of source MACs, and every test
+  learns them before main traffic. This removes the race between learning and lookup.
+  The table-overflow test runs the model in a relaxed mode, where a unicast may legally
+  go to any port in the flood set.
+- **Congestion drops.** These are timing dependent, so in congestion tests the
+  scoreboard counts frames it never sees as lost instead of failing. The lost count per
+  egress port must then match the DUT's `DROP_FULL` counter.
+- **Statistics.** Every traffic test ends by reading all 28 counters through RAL and
+  comparing them with the reference model and the scoreboard.
+
+### Assertions and formal
+
+| Location | Properties |
+| --- | --- |
+| `axis_if` (x8) | Payload stable under back-pressure; `tkeep` full except on the last beat, contiguous and non-zero; no X on handshake |
+| `apb_if` | SETUP followed by ACCESS, PENABLE implies PSEL, stable address and control |
+| `ns_egress` (bind) | No write to a full queue; grant only to a non-empty class; strict priority never skips a higher class; no frame interleaving |
+| `netswitch_top` (bind) | Legal FSM state, no reflection to the source port, no copy to a disabled port, forward progress |
+| `formal/` | `ns_sched` proven for all input sequences: grant validity, strict priority, no idling, WRR never deadlocks |
+
+The full feature-to-checker traceability is in [docs/vplan.md](docs/vplan.md).
+
+## Test suite
+
+| Test | Scenario |
+| --- | --- |
+| `ns_ral_reset_test` | Register reset values (`uvm_reg_hw_reset_seq`) |
+| `ns_ral_bitbash_test` | Register bit access (`uvm_reg_bit_bash_seq`) |
+| `ns_sanity_test` | Learned unicast, untagged, all ports |
+| `ns_rand_test` | Concurrent random traffic: hit/miss/broadcast/multicast, VLAN 1-4, random lengths |
+| `ns_err_test` | CRC errors, runts, oversize, VLAN violations, disabled port, bad frames carrying spoofed source MACs |
+| `ns_qos_strict_test` | Three ingress ports congesting one egress port across all classes, strict priority |
+| `ns_qos_wrr_test` | Same traffic, WRR with weights 8:4:2:1 |
+| `ns_backpressure_test` | Random traffic with 20% `tready` on every egress port |
+| `ns_aging_test` | Entry expiry and refresh |
+| `ns_mac_overflow_test` | 80 MACs into 64 entries, replacement interrupt, W1C behaviour |
+
+## Bug injection
+
+Eight bugs can be enabled at compile time to check that the environment catches each
+class of failure. `scripts/regress.py --bugs` runs the full campaign.
+
+| Define | Injected bug | Expected detector |
+| --- | --- | --- |
+| `BUG_CRC_KEEP` | CRC ignores `tkeep` on the last beat | Scoreboard, DROP_CRC counter |
+| `BUG_PVID` | Untagged frames use VID 0 | Scoreboard, DROP_VLAN counter |
+| `BUG_FLOOD_SRC` | Flood includes the source port | Scoreboard, `a_no_reflect` |
+| `BUG_DROP_THRESH` | Off-by-one in the egress space check | `a_no_overflow` |
+| `BUG_STRICT_LOW` | Strict priority serves the lowest class | `a_strict_highest`, formal |
+| `BUG_W1C_ALL` | W1C clears every status bit | Register check in the overflow test |
+| `BUG_LEARN_BAD` | Learning from errored frames | Scoreboard (misdirected unicast) |
+| `BUG_AGE_REFRESH` | Refreshed entries still age out | Aging test |
+
+## Repository structure
+
+```
+rtl/          DUT: top level, ingress, MAC table, egress, scheduler, CSR
+tb/ifs/       AXI4-Stream and APB interfaces with protocol assertions
+tb/env/       sequence item, agents, RAL model, reference model, scoreboard, coverage, env
+tb/seq/       per-port traffic sequence, scenario virtual sequences
+tb/tests/     test classes
+tb/sva/       white-box assertions (bind)
+formal/       SymbiYosys harness for the scheduler
+dpi/          optional C reference for CRC-32 (+define+NS_USE_DPI)
+scripts/      regression runner (seeds, bug campaign, HTML report), CRC golden check
+sim/          file list, run_xsim.bat, Makefile
+docs/         specification, verification plan, bug log
+```
+
+## Getting started
+
+**Vivado simulator (Windows)**
 
 ```bat
 sim\run_xsim.bat ns_sanity_test 1
@@ -125,23 +158,33 @@ sim\run_xsim.bat ns_err_test 1 -d BUG_LEARN_BAD
 python scripts\regress.py --sim xsim --seeds 5 --bugs
 ```
 
-Linux, with a commercial simulator:
+**Questa / VCS / Xcelium (Linux)**
 
 ```sh
 cd sim && make SIM=vcs TEST=ns_rand_test SEED=7
 python3 scripts/regress.py --sim questa --seeds 50 -j 8 --bugs
+```
+
+**Formal**
+
+```sh
 cd formal && sby -f ns_sched.sby
 ```
 
-## Tests
+The regression report is written to `sim/regress/summary.md` and `summary.html`.
 
-| Test | Covers |
+## Status
+
+| Item | State |
 | --- | --- |
-| `ns_ral_reset_test`, `ns_ral_bitbash_test` | reset values and RW bits via the UVM register sequences |
-| `ns_sanity_test` | learned unicast, untagged |
-| `ns_rand_test` | all four ports at once: hit/miss/broadcast/multicast, VLANs, random lengths |
-| `ns_err_test` | bad CRC, runts, oversize, VLAN filtering, a disabled port, bad frames carrying other ports' addresses |
-| `ns_qos_strict_test`, `ns_qos_wrr_test` | three ports into one slow port, all classes |
-| `ns_backpressure_test` | random traffic with `tready` at 20% everywhere |
-| `ns_aging_test` | entries expire; a refreshed entry survives |
-| `ns_mac_overflow_test` | 80 addresses into 64 entries, replacement interrupt, W1C |
+| Specification and register map | Done |
+| RTL | Done |
+| UVM environment, sequences, tests | Done |
+| SVA and formal harness | Done |
+| CRC golden model (`scripts/test_crc.py`) | Passing |
+| Simulation bring-up in xsim | Next |
+| Multi-seed regression and coverage closure | Planned |
+| Bug-injection campaign results | Planned |
+
+Regression results, coverage numbers and bugs found will be published here and in
+[docs/bug_log.md](docs/bug_log.md) as they are produced.
