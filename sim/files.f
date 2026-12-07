@@ -1,0 +1,12 @@
+../rtl/ns_pkg.sv
+../rtl/ns_ingress.sv
+../rtl/ns_mac_table.sv
+../rtl/ns_sched.sv
+../rtl/ns_egress.sv
+../rtl/ns_csr.sv
+../rtl/netswitch_top.sv
+../tb/ifs/axis_if.sv
+../tb/ifs/apb_if.sv
+../tb/sva/ns_sva.sv
+../tb/ns_tb_pkg.sv
+../tb/tb_top.sv

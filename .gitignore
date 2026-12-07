@@ -1,0 +1,17 @@
+sim/logs/
+sim/regress/
+sim/work/
+sim/xsim.dir/
+sim/*.jou
+sim/*.log
+sim/*.pb
+sim/*.wdb
+sim/simv*
+sim/csrc/
+sim/xcelium.d/
+sim/cov/
+formal/ns_sched_*/
+*.vcd
+__pycache__/
+HUONG_DAN.md
+*.zip

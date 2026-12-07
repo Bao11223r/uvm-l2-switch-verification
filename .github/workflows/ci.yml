@@ -1,0 +1,18 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: CRC golden model
+        run: python scripts/test_crc.py
+      - uses: YosysHQ/setup-oss-cad-suite@v3
+      - name: RTL lint (Verilator)
+        run: verilator --lint-only -Wall -Wno-fatal --top-module netswitch_top rtl/ns_pkg.sv rtl/ns_ingress.sv rtl/ns_mac_table.sv rtl/ns_sched.sv rtl/ns_egress.sv rtl/ns_csr.sv rtl/netswitch_top.sv
+      - name: Formal proof of the scheduler
+        run: cd formal && sby -f ns_sched.sby prove

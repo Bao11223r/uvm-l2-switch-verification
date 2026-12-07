@@ -1,0 +1,23 @@
+# SymbiYosys: prove the scheduler properties for all input sequences
+# run:  cd formal && sby -f ns_sched.sby
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+prove: depth 24
+cover: mode cover
+cover: depth 24
+
+[engines]
+smtbmc
+
+[script]
+read -formal -sv ns_sched.sv
+read -formal -sv ns_sched_formal.sv
+prep -top ns_sched_formal
+
+[files]
+../rtl/ns_sched.sv
+ns_sched_formal.sv
